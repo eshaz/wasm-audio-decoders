@@ -128,8 +128,10 @@ const opusMlDecoderDecodeSampleRate: number = opusMlDecoderDecode.sampleRate;
 const opusMlDecoderDecodeErrors: OpusMLDecodeError[] =
   opusMlDecoderDecode.errors;
 
-const oggOpusDecoderDecode: OggOpusDecodedAudio =
+const oggOpusDecoderDecodePromise: Promise<OggOpusDecodedAudio> =
   oggOpusDecoder.decode(fakeData);
+const oggOpusDecoderDecode: OggOpusDecodedAudio =
+  await oggOpusDecoderDecodePromise;
 const oggOpusDecoderDecodeChannelData: Float32Array[] =
   oggOpusDecoderDecode.channelData;
 const oggOpusDecoderDecodeSamplesDecoded: number =
