@@ -16,7 +16,7 @@ export class OggOpusDecoder {
   ready: Promise<void>;
   reset: () => Promise<void>;
   free: () => void;
-  decode: (data: Uint8Array) => OggOpusDecodedAudio;
+  decode: (data: Uint8Array) => Promise<OggOpusDecodedAudio>;
   decodeFile: (data: Uint8Array) => Promise<OggOpusDecodedAudio>;
   flush: () => Promise<OggOpusDecodedAudio>;
 }
